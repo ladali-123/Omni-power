@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import battery1 from "../assets/battery1.png";
 import battery2 from "../assets/battery2.png";
 
@@ -99,9 +100,9 @@ export default function Hero() {
             <button type="button" className="btn btn-solid" style={{ "--btn": s.dark }}>
               View {s.badge} →
             </button>
-            <button type="button" className="btn btn-outline" style={{ "--btn": s.dark }}>
-              Get a Quote
-            </button>
+            <Link to="/enquire" className="btn btn-outline" style={{ "--btn": s.dark }}>
+              Enquire Now
+            </Link>
           </div>
 
           <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs text-neutral-600">
@@ -136,8 +137,8 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* RIGHT */}
-        <div className="relative flex items-center justify-center lg:-ml-8">
+        {/* RIGHT: mobile par sabse pehle */}
+        <div className="relative order-first flex min-h-[340px] items-center justify-center lg:order-none lg:-ml-8 lg:min-h-0">
           {/* floating badge */}
           <div
             key={`b${i}`}

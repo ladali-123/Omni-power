@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 
 /* ====== APNE DETAILS YAHAN BADLO ====== */
 const PHONE_LABEL = "+91 80696 41162";
 const PHONE_HREF = "tel:+918069641162";
 const WHATSAPP_HREF = "https://wa.me/918069641162";
-const CONTACT_HREF = "/contact";
+const CONTACT_HREF = "/enquire";
 
 const topics = [
   { label: "Dealer Partnership", note: "Join our network", href: "/contact?topic=dealer", icon: "store" },
@@ -164,13 +165,13 @@ export default function ContactCTA() {
             </p>
 
             <div style={fade(300)} className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center lg:justify-start">
-              <a
-                href={CONTACT_HREF}
+              <Link
+                to={CONTACT_HREF}
                 className="group inline-flex items-center justify-center gap-2 rounded-xl bg-lime-300 px-6 py-3 text-sm font-bold text-green-950 shadow-lg shadow-lime-400/20 transition-all hover:bg-lime-200 hover:shadow-lime-300/30"
               >
                 Get In Touch
                 <Icon name="arrow" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </a>
+              </Link>
               <a
                 href={WHATSAPP_HREF}
                 target="_blank"

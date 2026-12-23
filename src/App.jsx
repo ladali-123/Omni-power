@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './components/Home';
+import About from './components/About';
 import Product from './components/Product';
 import Stats from './components/Stats';
 import ProductList from './components/ProductList';
@@ -31,10 +32,11 @@ const App = () => {
       <main>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<div className="pt-[72px] lg:pt-[84px]"><About /></div>} />
           <Route path="/products" element={<ProductList />} />
           <Route path="/enquire" element={<Enquiry />} />
           <Route path="/blog" element={<div className="pt-20"><Blog /></div>} />
-          {/* jo page abhi nahi bana (jaise /about), wo Home par jayega */}
+          {/* galat URL ho to Home par jayega */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
