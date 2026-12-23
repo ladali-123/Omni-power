@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
-const { MAP_VIEW, STATES } = getMapData(); // map ka data is file ke sabse neeche hai
+import { MAP_VIEW, STATES } from "./dealerMapData";
 
 /* ====== DEALER LIST: [place, district / area, state, latitude, longitude] ======
    lat/lng town-level approx hain (pin map par isi jagah lagta hai). Galat lage to number thoda badal do.
@@ -53,16 +53,25 @@ const DEALERS = [
   ["Goalpara", "Goalpara", "Assam", 26.17, 90.62],
   // West Bengal
   ["Durgapur", "Paschim Bardhaman", "West Bengal", 23.55, 87.32],
+  // Madhya Pradesh
+  ["Bhopal", "Bhopal", "Madhya Pradesh", 23.26, 77.41],
+  ["Jabalpur", "Jabalpur", "Madhya Pradesh", 23.18, 79.99],
+  // Maharashtra
+  ["Mumbai", "Mumbai", "Maharashtra", 19.08, 72.88],
+  // Rajasthan
+  ["Jaipur", "Jaipur", "Rajasthan", 26.91, 75.79],
+  // Delhi
+  ["Delhi", "Delhi", "Delhi", 28.61, 77.21],
 ];
 
 // yahan abhi dealer NAHI hai, dealership available hai: [city, lat, lng]
 const OPEN_CITIES = [
   ["Srinagar", 34.08, 74.8], ["Ludhiana", 30.9, 75.85], ["Dehradun", 30.32, 78.03],
-  ["Delhi", 28.61, 77.21], ["Jaipur", 26.91, 75.79], ["Jodhpur", 26.24, 73.02],
+  ["Jodhpur", 26.24, 73.02],
   ["Lucknow", 26.85, 80.95], ["Varanasi", 25.32, 82.97], ["Ahmedabad", 23.02, 72.57],
-  ["Bhopal", 23.26, 77.41], ["Indore", 22.72, 75.86], ["Jabalpur", 23.18, 79.99],
+  ["Indore", 22.72, 75.86], 
   ["Raipur", 21.25, 81.63], ["Bhubaneswar", 20.3, 85.82], ["Nagpur", 21.15, 79.09],
-  ["Mumbai", 19.08, 72.88], ["Hyderabad", 17.39, 78.49], ["Vijayawada", 16.51, 80.65],
+  ["Hyderabad", 17.39, 78.49], ["Vijayawada", 16.51, 80.65],
   ["Bengaluru", 12.97, 77.59], ["Chennai", 13.08, 80.27], ["Kochi", 9.93, 76.27],
 ];
 
@@ -72,6 +81,10 @@ const COLORS = {
   Jharkhand: "#65a30d",
   "West Bengal": "#0d9488",
   Assam: "#0e7490",
+  "Madhya Pradesh": "#047857",
+  Maharashtra: "#4d7c0f",
+  Rajasthan: "#0f766e",
+  Delhi: "#166534",
 };
 
 // location pin ka rang (red)
@@ -317,8 +330,10 @@ export default function DealerNetwork() {
                 const [x, y] = proj(lat, lng);
                 return (
                   <g key={city} transform={`translate(${x} ${y})`}>
-                    <circle r={3.6 * k} fill="#fff" stroke="#d97706" strokeWidth={1.1 * k} />
-                    <path d="M-2 0H2M0-2V2" transform={`scale(${k})`} stroke="#d97706" strokeWidth="1" />
+                    <path d={PIN} fill="#d97706" stroke="#fff" strokeWidth="1.7" transform={`scale(${(11 * k) / 20}) translate(-12 -22)`} />
+                    <text y={6 * k} textAnchor="middle" fontSize={5.2 * k} fontWeight="600" fill="#92400e" stroke="#fff" strokeWidth={1.8 * k} paintOrder="stroke">
+                      {city}
+                    </text>
                     <title>{`${city} · Dealership available`}</title>
                   </g>
                 );
@@ -415,7 +430,7 @@ export default function DealerNetwork() {
                 <span className="h-2.5 w-2.5 rounded-full bg-[#d4efe0] ring-1 ring-green-200" /> Expanding soon
               </span>
               <span className="flex items-center gap-2">
-                <span className="flex h-3 w-3 items-center justify-center rounded-full border border-amber-600 bg-white text-[10px] leading-none text-amber-600">+</span>
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-600" />
                 Dealership available
               </span>
             </div>
@@ -441,7 +456,7 @@ export default function DealerNetwork() {
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
               {[
                 { label: "Trusted Dealers", value: total, suffix: "+", sub: "And growing every month" },
-                { label: "States Reached", value: activeNames.length, suffix: "", sub: "Across eastern India" },
+                { label: "States Reached", value: activeNames.length, suffix: "", sub: "Across India" },
               ].map((s, i) => (
                 <div
                   key={s.label}
