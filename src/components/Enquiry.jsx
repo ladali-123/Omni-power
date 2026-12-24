@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import emailjs from "@emailjs/browser";
 import contact from "../assets/contact.png";
 
-// Apna WhatsApp number yahan likhein: 91 + 10 digit (bina + ya space)
-const WHATSAPP_NUMBER = "";
+// EmailJS ki details
+const SERVICE_ID = "service_lghmnxa";
+const TEMPLATE_ID = "template_khu7tcf";
+const PUBLIC_KEY = "AhXiwZ-aCccJUSDjI";
 
 const effects = `
 @keyframes in-left { from { opacity: 0; transform: translateX(-40px); } }
@@ -24,7 +27,7 @@ const types = {
 
 const steps = [
   ["Share details", "Fill the form with your need."],
-  ["Send on WhatsApp", "Your details open as a ready message."],
+  ["Send enquiry", "Your details reach our team by email."],
   ["Get guidance", "Discuss your requirement and next steps."],
 ];
 
@@ -39,24 +42,44 @@ const field =
 export default function Enquiry() {
   const [params] = useSearchParams();
   const battery = params.get("battery") || "";
-  const [form, setForm] = useState({ name: "", phone: "", city: "", battery, message: "", business: "", quantity: "" });
+  const empty = { name: "", phone: "", city: "", battery: "", message: "", business: "", quantity: "" };
+  const [form, setForm] = useState({ ...empty, battery });
   const [type, setType] = useState("Personal");
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [sending, setSending] = useState(false);
 
   const change = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
-  const send = (e) => {
+  const send = async (e) => {
     e.preventDefault();
+    setSuccess("");
     if (!form.name.trim() || !/^\d{10}$/.test(form.phone)) {
       return setError("Enter your name and a 10-digit mobile number.");
     }
-    if (!WHATSAPP_NUMBER) {
-      return setError("Enquiry is not available yet (WhatsApp number missing).");
-    }
     setError("");
-    const extra = type === "Personal" ? "" : `\nBusiness: ${form.business}\nQuantity: ${form.quantity}`;
-    const text = `${type} enquiry${extra}\nName: ${form.name}\nMobile: ${form.phone}\nCity: ${form.city}\nRequirement: ${form.battery}\nMessage: ${form.message}`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    setSending(true);
+    const isPersonal = type === "Personal";
+    try {
+      await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        {
+          ...form,
+          type,
+          business: isPersonal ? "-" : form.business,
+          quantity: isPersonal ? "-" : form.quantity,
+        },
+        { publicKey: PUBLIC_KEY }
+      );
+      setForm(empty);
+      setSuccess("Thank you! Your enquiry has been sent.");
+    } catch (err) {
+      console.error("EmailJS error:", err);
+      setError("Could not send your enquiry. Please try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   const input = (key, label, props) => (
@@ -117,7 +140,7 @@ export default function Enquiry() {
           <form onSubmit={send} noValidate className="in-right space-y-4 p-6 sm:p-10">
             <div>
               <h2 className="text-2xl font-extrabold text-neutral-900">{type} Enquiry</h2>
-              <p className="mt-1 text-sm text-neutral-600">Share your details and send your enquiry on WhatsApp.</p>
+              <p className="mt-1 text-sm text-neutral-600">Share your details and send your enquiry.</p>
             </div>
             {input("name", "Your name", { autoComplete: "name" })}
             <div className="grid gap-4 sm:grid-cols-2">
@@ -136,8 +159,9 @@ export default function Enquiry() {
               <textarea rows={3} className={field} value={form.message} onChange={change("message")} />
             </label>
             {error && <p role="alert" className="text-sm font-semibold text-red-600">{error}</p>}
-            <button type="submit" className="w-full rounded-full bg-green-700 py-3 font-semibold text-white transition-all duration-200 hover:bg-green-800 hover:shadow-lg hover:shadow-green-700/30 active:scale-95">
-              Send Enquiry on WhatsApp
+            {success && <p role="status" className="text-sm font-semibold text-green-700">{success}</p>}
+            <button type="submit" disabled={sending} className="w-full rounded-full bg-green-700 py-3 font-semibold text-white transition-all duration-200 hover:bg-green-800 hover:shadow-lg hover:shadow-green-700/30 active:scale-95 disabled:opacity-60">
+              {sending ? "Sending..." : "Send Enquiry"}
             </button>
           </form>
         </div>

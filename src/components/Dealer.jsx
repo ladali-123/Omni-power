@@ -4,7 +4,7 @@ import { MAP_VIEW, STATES } from "./dealerMapData";
 
 /* ====== DEALER LIST: [place, district / area, state, latitude, longitude] ======
    lat/lng town-level approx hain (pin map par isi jagah lagta hai). Galat lage to number thoda badal do.
-   Nayi dealership aaye to bas ek line add kar do, count, pin aur list apne aap update ho jayenge. */
+   Nayi dealership aaye to bas ek line add kar do, pin aur list apne aap update ho jayenge. */
 const DEALERS = [
   // Bihar
   ["Kurtha", "Arwal", "Bihar", 25.1, 84.76],
@@ -44,15 +44,38 @@ const DEALERS = [
   ["Kharik Bazar", "Bhagalpur", "Bihar", 25.3, 87.03],
   ["Tikari", "Gaya", "Bihar", 24.93, 84.83],
   ["Hanuman Nagar", "Patna", "Bihar", 25.57, 85.17],
+  ["Madhepura", "Madhepura", "Bihar", 25.92, 86.79],
+  ["Purnia", "Purnea", "Bihar", 25.78, 87.52],
+  ["Gopalganj", "Gopalganj", "Bihar", 26.47, 84.44],
+  ["Siwan", "Siwan", "Bihar", 26.22, 84.36],
+  ["Bhagalpur", "Bhagalpur", "Bihar", 25.24, 86.97],
+  ["Amarpur", "Banka", "Bihar", 25.04, 86.9],
+  ["Naugachia", "Bhagalpur", "Bihar", 25.39, 87.1],
+  ["Banka", "Banka", "Bihar", 24.89, 86.92],
+  ["Darbhanga", "Darbhanga", "Bihar", 26.15, 85.9],
+  ["Muzaffarpur", "Muzaffarpur", "Bihar", 26.12, 85.39],
+  ["Samastipur", "Samastipur", "Bihar", 25.86, 85.78],
+  // Uttar Pradesh
+  ["Deoria", "Deoria", "Uttar Pradesh", 26.5, 83.78],
+  ["Gorakhpur", "Gorakhpur", "Uttar Pradesh", 26.76, 83.37],
   // Jharkhand
   ["Koderma", "Koderma", "Jharkhand", 24.47, 85.6],
   ["Dumka", "Dumka", "Jharkhand", 24.27, 87.25],
   ["Dudhani", "Dumka", "Jharkhand", 24.33, 87.05],
   ["Sarki Kandi", "Garhwa", "Jharkhand", 24.12, 83.65],
+  ["Deoghar", "Deoghar", "Jharkhand", 24.48, 86.7],
+  ["Dhanbad", "Dhanbad", "Jharkhand", 23.8, 86.43],
+  ["Bokaro", "Bokaro", "Jharkhand", 23.67, 86.15],
+  // Chhattisgarh
+  ["Raipur", "Raipur", "Chhattisgarh", 21.25, 81.63],
+  // Odisha
+  ["Bhadrak", "Bhadrak", "Odisha", 21.06, 86.5],
   // Assam
   ["Goalpara", "Goalpara", "Assam", 26.17, 90.62],
+  ["Guwahati", "Kamrup Metro", "Assam", 26.14, 91.74],
   // West Bengal
   ["Durgapur", "Paschim Bardhaman", "West Bengal", 23.55, 87.32],
+  ["Asansol", "Paschim Bardhaman", "West Bengal", 23.68, 86.95],
   // Madhya Pradesh
   ["Bhopal", "Bhopal", "Madhya Pradesh", 23.26, 77.41],
   ["Jabalpur", "Jabalpur", "Madhya Pradesh", 23.18, 79.99],
@@ -69,8 +92,8 @@ const OPEN_CITIES = [
   ["Srinagar", 34.08, 74.8], ["Ludhiana", 30.9, 75.85], ["Dehradun", 30.32, 78.03],
   ["Jodhpur", 26.24, 73.02],
   ["Lucknow", 26.85, 80.95], ["Varanasi", 25.32, 82.97], ["Ahmedabad", 23.02, 72.57],
-  ["Indore", 22.72, 75.86], 
-  ["Raipur", 21.25, 81.63], ["Bhubaneswar", 20.3, 85.82], ["Nagpur", 21.15, 79.09],
+  ["Indore", 22.72, 75.86],
+  ["Bhubaneswar", 20.3, 85.82], ["Nagpur", 21.15, 79.09],
   ["Hyderabad", 17.39, 78.49], ["Vijayawada", 16.51, 80.65],
   ["Bengaluru", 12.97, 77.59], ["Chennai", 13.08, 80.27], ["Kochi", 9.93, 76.27],
 ];
@@ -85,6 +108,9 @@ const COLORS = {
   Maharashtra: "#4d7c0f",
   Rajasthan: "#0f766e",
   Delhi: "#166534",
+  "Uttar Pradesh": "#3f6212",
+  Chhattisgarh: "#115e59",
+  Odisha: "#155e75",
 };
 
 // location pin ka rang (red)
@@ -248,7 +274,6 @@ export default function DealerNetwork() {
   const ordered = useMemo(() => [...STATES].sort((a, b) => (a.name === selected) - (b.name === selected)), [selected]);
   const list = byState[selected] || [];
   const labels = useMemo(() => (zoom === selected ? placeLabels(list, tk) : {}), [zoom, selected, tk]); // eslint-disable-line
-  const total = DEALERS.length;
   const pinH = 11 * k;
 
   return (
@@ -308,7 +333,7 @@ export default function DealerNetwork() {
                     vectorEffect="non-scaling-stroke"
                     tabIndex={0}
                     role="button"
-                    aria-label={`${s.name}: ${on.length} dealers`}
+                    aria-label={s.name}
                     onMouseEnter={() => preview(s.name)}
                     onFocus={() => preview(s.name)}
                     onClick={() => pick(s.name, true)}
@@ -320,7 +345,7 @@ export default function DealerNetwork() {
                       transition: "fill-opacity .25s",
                     }}
                   >
-                    <title>{`${s.name} · ${on.length} dealers`}</title>
+                    <title>{s.name}</title>
                   </path>
                 );
               })}
@@ -339,20 +364,22 @@ export default function DealerNetwork() {
                 );
               })}
 
-              {/* baaki states ke dealer count badges */}
+              {/* baaki states ke dealers: sirf red pin */}
               {activeNames
                 .filter((n) => n !== selected)
-                .map((name) => {
-                  const [bx, by, bw, bh] = stateMap[name].bbox;
-                  return (
-                    <g key={name} transform={`translate(${bx + bw / 2} ${by + bh / 2})`} style={{ pointerEvents: "none" }}>
-                      <circle r={7 * k} fill="#fff" stroke={COLORS[name]} strokeWidth={1.6 * k} />
-                      <text textAnchor="middle" dy={3.2 * k} fontSize={9 * k} fontWeight="800" fill={COLORS[name]}>
-                        {byState[name].length}
-                      </text>
-                    </g>
-                  );
-                })}
+                .flatMap((name) =>
+                  byState[name].map((d, i) => (
+                    <path
+                      key={`${name}-${i}`}
+                      d={PIN}
+                      fill={PIN_COLOR}
+                      stroke="#fff"
+                      strokeWidth="1.7"
+                      transform={`translate(${d.x} ${d.y}) scale(${(9 * k) / 20}) translate(-12 -22)`}
+                      style={{ pointerEvents: "none" }}
+                    />
+                  ))
+                )}
 
               {/* city pins (selected state) */}
               <g key={selected}>
@@ -452,27 +479,6 @@ export default function DealerNetwork() {
 
           {/* ===== right column ===== */}
           <div className="flex min-w-0 flex-col gap-4 sm:gap-5">
-            {/* stats */}
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              {[
-                { label: "Trusted Dealers", value: total, suffix: "+", sub: "And growing every month" },
-                { label: "States Reached", value: activeNames.length, suffix: "", sub: "Across India" },
-              ].map((s, i) => (
-                <div
-                  key={s.label}
-                  className="relative overflow-hidden rounded-2xl border border-green-200/70 bg-gradient-to-br from-green-100/70 to-lime-50 px-4 pb-5 pt-4 shadow-sm"
-                  style={{ opacity: seen ? 1 : 0, transition: `opacity .6s ease ${i * 120}ms` }}
-                >
-                  <p className="text-3xl font-extrabold tracking-tight text-green-800 sm:text-4xl">
-                    <Counter to={s.value} run={seen} suffix={s.suffix} />
-                  </p>
-                  <p className="mt-1 text-sm font-semibold text-neutral-900">{s.label}</p>
-                  <p className="mt-0.5 text-xs text-neutral-600">{s.sub}</p>
-                  <span className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-green-700 to-lime-400" />
-                </div>
-              ))}
-            </div>
-
             {/* love meter */}
             <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#042b14] via-green-900 to-green-800 p-5 text-white shadow-lg shadow-green-900/15 sm:p-6">
               <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-lime-400/25 blur-3xl" />
@@ -517,9 +523,6 @@ export default function DealerNetwork() {
                       style={on ? { background: COLORS[name] } : undefined}
                     >
                       {name}
-                      <span className={`rounded-full px-1.5 text-[10px] ${on ? "bg-white/25" : "bg-green-100 text-green-800"}`}>
-                        {byState[name].length}
-                      </span>
                     </button>
                   );
                 })}
@@ -531,7 +534,6 @@ export default function DealerNetwork() {
                   <circle cx="12" cy="10" r="3" />
                 </Icon>
                 {selected}
-                <span className="font-medium text-neutral-500">· {list.length} {list.length === 1 ? "location" : "locations"} pinned</span>
               </p>
 
               <div key={selected} className="mt-3 flex max-h-32 flex-wrap content-start gap-1.5 overflow-y-auto pr-1 sm:max-h-36" style={{ animation: "dnfade .4s ease both" }}>

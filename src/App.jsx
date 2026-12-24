@@ -7,7 +7,7 @@ import Product from './components/Product';
 import Stats from './components/Stats';
 import ProductList from './components/ProductList';
 import Enquiry from './components/Enquiry';
-import Blog from './components/Blog';
+import Blog from './components/Homeblog';
 import Dealer from './components/Dealer';
 import Contact from './components/Contact';
 import Testimonials from './components/Testimonials';
@@ -35,7 +35,7 @@ const App = () => {
           <Route path="/about" element={<div className="pt-[72px] lg:pt-[84px]"><About /></div>} />
           <Route path="/products" element={<ProductList />} />
           <Route path="/enquire" element={<Enquiry />} />
-          <Route path="/blog" element={<div className="pt-20"><Blog /></div>} />
+          <Route path="/Homeblog" element={<div className="pt-20"><Blog /></div>} />
           {/* galat URL ho to Home par jayega */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
