@@ -7,77 +7,69 @@ import battery3 from "../assets/battery3.png";
 // Photos baad me badalni ho to upar ke 3 imports badlein; cards par baari-baari lagti hain
 const images = [battery1, battery2, battery3];
 
-// [pack, kWh, price with GST, range km]
+const RATE = 15; // ₹ per watt
+const GST = 18; // percent
+
+// Price = V x Ah x rate + GST. Rate badalna ho to sirf RATE badlein.
+// packs: [pack, range km]
 const categories = [
   {
     id: "lfp",
     title: "Fresh LFP Cells",
-    features: ["5 years support coverage", "Rate: ₹12.7/Watt + 18% GST"],
     packs: [
-      ["48V 30Ah", "1.440", "21,580", 80],
-      ["60V 30Ah", "1.800", "26,975", 100],
-      ["72V 30Ah", "2.160", "32,370", 120],
+      ["48V 30Ah", 80],
+      ["60V 30Ah", 100],
+      ["72V 30Ah", 120],
     ],
   },
   {
     id: "nmc-fresh",
     title: "Fresh NMC Cells",
-    features: [
-      "4 years support coverage",
-      "2 years replacement warranty (1 time)",
-      "2 years servicing warranty",
-      "Rate: ₹13.7/Watt + 18% GST",
-    ],
     packs: [
-      ["48V 30Ah", "1.440", "23,279", 58],
-      ["48V 40Ah", "1.920", "31,038", 77],
-      ["48V 50Ah", "2.400", "38,798", 96],
-      ["60V 30Ah", "1.800", "29,098", 72],
-      ["60V 40Ah", "2.400", "38,798", 96],
-      ["60V 50Ah", "3.000", "48,498", 120],
-      ["72V 30Ah", "2.160", "34,918", 86],
+      ["48V 30Ah", 58],
+      ["48V 40Ah", 77],
+      ["48V 50Ah", 96],
+      ["60V 30Ah", 72],
+      ["60V 40Ah", 96],
+      ["60V 50Ah", 120],
+      ["72V 30Ah", 86],
     ],
   },
   {
     id: "nmc-good",
     title: "Good as New NMC Cells",
-    features: [
-      "36 months protection support",
-      "18 months replacement warranty",
-      "18 months servicing warranty",
-      "Rate: ₹11.7/Watt + 18% GST",
-    ],
     packs: [
-      ["48V 32Ah", "1.536", "21,205", 61],
-      ["48V 40Ah", "1.920", "26,507", 77],
-      ["48V 50Ah", "2.400", "33,134", 96],
-      ["60V 32Ah", "1.920", "26,507", 77],
-      ["60V 40Ah", "2.400", "33,134", 96],
-      ["60V 50Ah", "3.000", "41,418", 120],
-      ["72V 30Ah", "2.304", "31,808", 92],
+      ["48V 32Ah", 61],
+      ["48V 40Ah", 77],
+      ["48V 50Ah", 96],
+      ["60V 32Ah", 77],
+      ["60V 40Ah", 96],
+      ["60V 50Ah", 120],
+      ["72V 30Ah", 92],
     ],
   },
   {
     id: "nmc-refurb",
     title: "Refurbished NMC Cells",
-    features: [
-      "18 months protection support",
-      "6 months replacement warranty",
-      "6 months repairing warranty",
-      "6 months servicing warranty",
-      "Rate: ₹9.7/Watt + 18% GST",
-    ],
     packs: [
-      ["48V 32Ah", "1.536", "17,582", 61],
-      ["48V 40Ah", "1.920", "21,976", 77],
-      ["48V 50Ah", "2.400", "27,470", 96],
-      ["60V 32Ah", "1.920", "21,976", 77],
-      ["60V 40Ah", "2.400", "27,470", 96],
-      ["60V 50Ah", "3.000", "34,338", 120],
-      ["72V 30Ah", "2.304", "24,723", 92],
+      ["48V 32Ah", 61],
+      ["48V 40Ah", 77],
+      ["48V 50Ah", 96],
+      ["60V 32Ah", 77],
+      ["60V 40Ah", 96],
+      ["60V 50Ah", 120],
+      ["72V 30Ah", 92],
     ],
   },
 ];
+
+// "48V 30Ah" se watt-hour aur GST wala price
+const getPrice = (pack) => {
+  const [v, ah] = pack.split(" ").map((x) => parseFloat(x));
+  const wh = v * ah;
+  const price = Math.round((wh * RATE * (100 + GST)) / 100);
+  return { kwh: (wh / 1000).toFixed(3), price: price.toLocaleString("en-IN") };
+};
 
 const effects = `
 @keyframes up { from { opacity: 0; transform: translateY(24px); } }
@@ -219,32 +211,31 @@ export default function ProductList() {
           </p>
         </div>
 
-        {/* cell type: chhote cards */}
-        <h2 className="mt-8 text-center text-1xl font-bold text-neutral-900">Choose Your Cell Type</h2>
-        <div className="mx-auto mt-2 h-1 w-8 rounded-full bg-lime-500" />
-        <div className="mx-auto mt-6 grid max-w-5xl grid-cols-2 gap-6 lg:grid-cols-4">
-          {categories.map((c) => (
-            <div key={c.id} className="rounded-xl border border-green-100 border-t-4 border-t-green-700 bg-white p-3 shadow-sm transition-transform duration-300 hover:-translate-y-1">
-              <h3 className="text-sm font-bold text-neutral-900">{c.title}</h3>
-              <ul className="mt-1 text-[11px] leading-5 text-neutral-600">
-                {c.features.map((f) => (
-                  <li key={f}>✓ {f}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        {/* service warranty: sabhi packs par ek hi */}
+        <div className="mx-auto mt-8 flex w-fit items-center gap-4 rounded-2xl border border-green-100 bg-white py-3 pl-3 pr-6 shadow-sm">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-800 text-lime-300">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.1-7.5 9.5-4.4-1.4-7.5-4.9-7.5-9.5V6L12 3z" />
+              <path d="M8.8 12l2.2 2.2 4.3-4.4" />
+            </svg>
+          </span>
+          <div className="text-left">
+            <h2 className="text-sm font-bold text-neutral-900">1 Year Service &amp; Service Warranty</h2>
+            <p className="text-xs text-neutral-500">On every Omni Power battery pack</p>
+          </div>
         </div>
 
-        <h2 className="mt-14 text-center text-2xl font-extrabold text-neutral-900">Explore Battery Packs</h2>
+        <h2 className="mt-10 text-center text-2xl font-extrabold text-neutral-900">Explore Battery Packs</h2>
         <div className="mx-auto mt-2 h-1 w-12 rounded-full bg-lime-500" />
 
         {/* 24 cards ek hi grid me: har line barabar (2, 3, 4 ya 6) */}
         <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
           {categories
             .flatMap((c) => c.packs.map((pack) => [c, pack]))
-            .map(([c, [pack, kwh, price, km]], i) => {
+            .map(([c, [pack, km]], i) => {
               const key = `${c.id}-${pack}`;
               const [volt, ah] = pack.split(" ");
+              const { kwh, price } = getPrice(pack);
               const bars = Math.round((km / 120) * 10); // 120 km = full charge
               return (
                 <article

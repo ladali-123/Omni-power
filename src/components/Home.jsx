@@ -10,7 +10,7 @@ const slides = [
     title: ["Safe Power for", "Every Scooter"],
     desc: "LFP packs built for heavy daily use, with a smart BMS and a long cycle life.",
     badge: "LFP Scooter Battery",
-    stat: "3 + 2 Year Warranty",
+    stat: "1 Year Support",
     color: "#16a34a", dark: "#15803d", tint: "#f0fdf4", img: battery1,
   },
   {
@@ -97,10 +97,10 @@ export default function Hero() {
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            <button type="button" className="btn btn-solid" style={{ "--btn": s.dark }}>
-              View {s.badge} →
-            </button>
-            <Link to="/enquire" className="btn btn-outline" style={{ "--btn": s.dark }}>
+            <Link to="/products" className="btn btn-solid" style={{ "--btn": s.dark, fontSize: 13 }}>
+              View LFP &amp; NMC Battery →
+            </Link>
+            <Link to="/enquire" className="btn btn-outline" style={{ "--btn": s.dark, fontSize: 13 }}>
               Enquire Now
             </Link>
           </div>

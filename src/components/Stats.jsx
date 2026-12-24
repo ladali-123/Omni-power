@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from "react";
 
 /* ====== APNE REAL NUMBERS YAHAN DAALO ====== */
 const stats = [
-  { value: 5000, suffix: "+", label: "Happy Riders", sub: "Satisfied customers", pct: 0.8, c1: "#15803d", c2: "#4ade80" },
-  { value: 150, suffix: "+", label: "Service Pincodes", sub: "Doorstep support", pct: 0.65, c1: "#0f766e", c2: "#2dd4bf" },
+  { value: 15000, suffix: "+", label: "Happy Riders", sub: "Satisfied customers", pct: 0.8, c1: "#15803d", c2: "#4ade80" },
+  { value: 175, suffix: "+", label: "Service Pincodes", sub: "Doorstep support", pct: 0.65, c1: "#0f766e", c2: "#2dd4bf" },
   { value: 40, suffix: "+", label: "Retail Dealers", sub: "Growing network", pct: 0.55, c1: "#4d7c0f", c2: "#a3e635" },
   { value: 10, suffix: "+", label: "OEM Partners", sub: "Manufacturing", pct: 0.45, c1: "#047857", c2: "#34d399" },
-  { value: 25, suffix: "+", label: "Team Members", sub: "Skilled workforce", pct: 0.5, c1: "#0e7490", c2: "#22d3ee" },
+  { value: 62, suffix: "+", label: "Team Members", sub: "Skilled workforce", pct: 0.5, c1: "#0e7490", c2: "#22d3ee" },
   { value: 8, suffix: "+", label: "States Covered", sub: "Expanding fast", pct: 0.4, c1: "#a16207", c2: "#facc15" },
 ];
 

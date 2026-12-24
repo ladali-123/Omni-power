@@ -8,6 +8,8 @@ import Stats from './components/Stats';
 import ProductList from './components/ProductList';
 import Enquiry from './components/Enquiry';
 import Blog from './components/Homeblog';
+import Blogpage from './components/Blogpage';
+import LfpVsNmcBlog from './components/Blog/Lfpnmc';
 import Dealer from './components/Dealer';
 import Contact from './components/Contact';
 import Testimonials from './components/Testimonials';
@@ -36,6 +38,8 @@ const App = () => {
           <Route path="/products" element={<ProductList />} />
           <Route path="/enquire" element={<Enquiry />} />
           <Route path="/Homeblog" element={<div className="pt-20"><Blog /></div>} />
+          <Route path="/blog" element={<Blogpage />} />
+          <Route path="/blog/lfp-vs-nmc" element={<LfpVsNmcBlog />} />
           {/* galat URL ho to Home par jayega */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

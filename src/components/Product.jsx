@@ -1,48 +1,9 @@
 import { useState } from "react";
-import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
+import { EnquiryPopup } from "./ProductList"; // ProductList wala hi popup
 import battery1 from "../assets/battery1.png";
 import battery2 from "../assets/battery2.png";
 import battery3 from "../assets/battery3.png";
-
-// Apna WhatsApp number: 91 + 10 digit (bina + ya space)
-const WHATSAPP_NUMBER = "";
-
-const inputCls = "w-full rounded-xl border border-green-200 px-4 py-3 text-base text-neutral-900 outline-none focus:border-green-600";
-
-export function EnquiryPopup({ battery, onClose }) {
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [error, setError] = useState("");
-
-  const send = (e) => {
-    e.preventDefault();
-    if (!name.trim() || !/^\d{10}$/.test(phone)) return setError("Enter your name and a 10-digit mobile number.");
-    if (!WHATSAPP_NUMBER) return setError("Enquiry is not available yet (WhatsApp number missing).");
-    const text = `Battery enquiry\nName: ${name}\nMobile: ${phone}\nBattery: ${battery || "General enquiry"}`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    onClose();
-  };
-
-  return createPortal(
-    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
-      <form onSubmit={send} noValidate className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-6 shadow-2xl">
-        <h3 className="text-xl font-extrabold text-neutral-900">Enquire Now</h3>
-        {battery && <p className="text-sm text-neutral-600">{battery}</p>}
-        <input autoFocus className={inputCls} placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} />
-        <input className={inputCls} type="tel" maxLength={10} placeholder="Mobile number" value={phone} onChange={(e) => setPhone(e.target.value)} />
-        {error && <p role="alert" className="text-sm font-semibold text-red-600">{error}</p>}
-        <button type="submit" className="w-full rounded-full bg-green-700 py-3 font-semibold text-white hover:bg-green-800">
-          Send on WhatsApp
-        </button>
-        <button type="button" onClick={onClose} className="w-full text-sm text-neutral-500">
-          Close
-        </button>
-      </form>
-    </div>,
-    document.body
-  );
-}
 
 const products = [
   {
@@ -115,7 +76,7 @@ export default function Products() {
                     setSelected(idx);
                   }
                 }}
-                className={`group relative flex cursor-pointer flex-col rounded-3xl border-2 bg-white p-3 outline-none transition-all duration-300 hover:shadow-xl hover:shadow-green-700/10 focus-visible:ring-2 focus-visible:ring-green-400 ${
+                className={`group relative flex cursor-pointer flex-col rounded-3xl border-2 bg-white px-3 py-2.5 outline-none transition-all duration-300 hover:shadow-xl hover:shadow-green-700/10 focus-visible:ring-2 focus-visible:ring-green-400 ${
                   active
                     ? "border-green-600 shadow-lg shadow-green-700/15 ring-2 ring-green-200"
                     : "border-green-100 shadow-sm"
@@ -133,8 +94,8 @@ export default function Products() {
                 </span>
 
                 {/* image */}
-                <div className="relative my-0 flex h-60 items-center justify-center">
-                  <div className="absolute h-48 w-48 rounded-full bg-green-400/10 blur-2xl transition-transform duration-500 group-hover:scale-125" />
+                <div className="relative my-0 flex h-48 items-center justify-center">
+                  <div className="absolute h-40 w-40 rounded-full bg-green-400/10 blur-2xl transition-transform duration-500 group-hover:scale-125" />
                   <img
                     src={p.img}
                     alt={p.name}
