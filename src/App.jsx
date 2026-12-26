@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import Navbar from './components/Navbar';
 import Home from './components/Home';
 import About from './components/About';
+import Gallery from './components/Gallery';
 import Product from './components/Product';
 import Stats from './components/Stats';
 import ProductList from './components/ProductList';
@@ -30,6 +31,10 @@ const SEO = {
   '/products': [
     'Lithium Battery Products | Omnipower',
     'Browse the Omnipower range of lithium battery products and find the right one for your needs.',
+  ],
+  '/gallery': [
+    'Gallery | Omnipower',
+    'See photos of Omnipower’s people, products and milestones.',
   ],
   '/enquire': [
     'Product Enquiry | Omnipower',
@@ -98,6 +103,7 @@ const App = () => {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<div className="pt-[72px] lg:pt-[84px]"><About /></div>} />
           <Route path="/products" element={<ProductList />} />
+          <Route path="/gallery" element={<Gallery />} />
           <Route path="/enquire" element={<Enquiry />} />
           <Route path="/Homeblog" element={<div className="pt-20"><Blog /></div>} />
           <Route path="/blog" element={<Blogpage />} />
